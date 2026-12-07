@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Medical Records | MediPlusAI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 5% 10%, #e9e0ff, transparent 32%),
+        radial-gradient(circle at 95% 90%, #dceaff, transparent 32%),
+        #f8f7ff;
+    color: #443766;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px #51428b12;
+}
+
+.logo {
+    color: #7043bd;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #4b9ce5;
+}
+
+header a {
+    color: #7043bd;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 22px;
+}
+
+.hero {
+    background: linear-gradient(115deg,#48318f,#7250c6 55%,#598ed7);
+    color: white;
+    padding: 32px;
+    border-radius: 23px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px #55459b25;
+}
+
+.hero h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #eee9ff;
+}
+
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 23px;
+}
+
+.top-actions h2 {
+    color: #62449b;
+    font-size: 21px;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: linear-gradient(110deg,#7043bd,#598ed7);
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.record-card {
+    background: white;
+    border: 1px solid #eee8ff;
+    border-radius: 20px;
+    padding: 23px;
+    box-shadow: 0 7px 25px #51428b12;
+    transition: .3s;
+}
+
+.record-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #51428b20;
+}
+
+.record-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.record-card h3 {
+    color: #62449b;
+    font-size: 17px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.type {
+    display: inline-block;
+    background: #eee7ff;
+    color: #7043bd;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.description {
+    color: #898098;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.date {
+    color: #9289a5;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.view-btn {
+    display: inline-block;
+    background: #e4efff;
+    color: #386bb5;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.analyze-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(110deg,#7043bd,#598ed7);
+    color: white;
+    border: none;
+    padding: 13px 17px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 13px;
+}
+
+.analyze-btn:hover,
+.upload-btn:hover,
+.view-btn:hover {
+    opacity: .88;
+}
+
+.analysis-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #e8f6ed;
+    color: #26834b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 13px;
+    background: #ffe9ee;
+    color: #b63e5c;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.empty {
+    background: white;
+    padding: 55px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 7px 25px #51428b12;
+}
+
+.empty-icon {
+    font-size: 55px;
+}
+
+.empty h3 {
+    color: #62449b;
+    margin: 15px 0 10px;
+}
+
+.empty p {
+    color: #9289a5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9289a5;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .record-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MediPlus<span>AI</span></div>
+    <a href="{% url 'dashboard' %}">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>My Medical Records</h1>
+        <p>
+            Your personal healthcare document vault.<br>
+            Upload, organize and understand your medical reports
+            with the help of Gemini AI.
+        </p>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="top-actions">
+        <h2>Uploaded Documents</h2>
+
+        <a href="{% url 'upload_medical_record' %}" class="upload-btn">
+            + Upload New Record
+        </a>
+    </div>
+
+    {% if records %}
+
+        <section class="record-grid">
+
+            {% for record in records %}
+
+                <article class="record-card">
+
+                    <div class="record-icon">
+                        {% if record.record_type == "Prescription" %}
+                            💊
+                        {% elif record.record_type == "Lab Report" %}
+                            🧪
+                        {% else %}
+                            📄
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ record.title }}</h3>
+
+                    <span class="type">
+                        {{ record.record_type }}
+                    </span>
+
+                    {% if record.description %}
+                        <p class="description">
+                            {{ record.description }}
+                        </p>
+                    {% else %}
+                        <p class="description">
+                            No additional description.
+                        </p>
+                    {% endif %}
+
+                    <p class="date">
+                        Uploaded:
+                        {{ record.uploaded_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <a href="{% url 'download_medical_record' record.id %}"
+                       class="view-btn">
+                        ↓ Download Document
+                    </a>
+
+                    {% if record.record_type == "Lab Report" %}
+
+                        <form method="POST"
+                              action="{% url 'analyze_medical_report' record.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="analyze-btn">
+                                ✨ Analyze with Gemini
+                            </button>
+
+                        </form>
+
+                        {% if record.extracted_report.status == "Completed" %}
+
+                            <span class="analysis-status">
+                                ✓ Analysis Completed
+                            </span>
+
+                            <br>
+
+                            <a href="{% url 'report_analysis' record.id %}"
+                               class="view-btn">
+                                View AI Analysis
+                            </a>
+
+                        {% elif record.extracted_report.status == "Processing" %}
+
+                            <span class="analysis-status">
+                                Analysis Processing
+                            </span>
+
+                        {% elif record.extracted_report.status == "Failed" %}
+
+                            <p class="description">
+                                Previous analysis failed. You can try again.
+                            </p>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <section class="empty">
+            <div class="empty-icon">📄</div>
+
+            <h3>No Medical Records Yet</h3>
+
+            <p>
+                Your uploaded prescriptions and reports will appear here.<br>
+                Start by uploading your first medical document!
+            </p>
+
+            <br>
+
+            <a href="{% url 'upload_medical_record' %}" class="upload-btn">
+                Upload Your First Record
+            </a>
+        </section>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 MediPlusAI | Your Health, Our Priority 💜
+</footer>
+
+</body>
+</html>

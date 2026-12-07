@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediPlusAI | Smart Healthcare</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #30204f;
+    background: #fbf8ff;
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 25px rgba(100,60,150,0.08);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #7138b5;
+}
+
+.logo span {
+    color: #ed65a5;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    color: #514365;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a044cf;
+}
+
+.nav-button {
+    background: linear-gradient(120deg,#873bd0,#c04bc0);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, #d9c5ff 0, transparent 35%),
+        radial-gradient(circle at 5% 90%, #f8cce9 0, transparent 30%),
+        linear-gradient(120deg,#f6efff,#fff5fa 55%,#e9e4ff);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: rgba(183,139,255,0.16);
+    right: 4%;
+    top: 30px;
+}
+
+.hero-content {
+    max-width: 510px;
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+.tag {
+    display: inline-block;
+    background: white;
+    color: #853fc0;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 18px #b99be933;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(39px,5vw,60px);
+    line-height: 1.13;
+    color: #30204f;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#883ac8,#ed62a8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #70617f;
+    max-width: 450px;
+    margin-bottom: 28px;
+}
+
+.primary-button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(110deg,#8736c9,#bd48bc);
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 9px 22px #9b54c655;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px #9b54c677;
+}
+
+.hero-art {
+    width: 49%;
+    max-width: 570px;
+    position: relative;
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-art svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.float-icon {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    box-shadow: 0 10px 25px #7650ad22;
+    font-size: 28px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.icon-one {
+    top: 5%;
+    left: 5%;
+}
+
+.icon-two {
+    top: 13%;
+    right: 3%;
+    animation-delay: 1s;
+}
+
+.icon-three {
+    bottom: 8%;
+    left: 2%;
+    animation-delay: 1.5s;
+}
+
+.features {
+    padding: 75px 7%;
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 20%,#f1e5ff,transparent 25%),
+        radial-gradient(circle at 90% 80%,#ffe6f3,transparent 25%),
+        #fff;
+}
+
+.eyebrow {
+    color: #a14dc7;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-size: 34px;
+    margin: 10px 0;
+    color: #382252;
+}
+
+.section-title span {
+    color: #a04bca;
+}
+
+.section-description {
+    color: #81748e;
+    font-size: 13px;
+    margin-bottom: 38px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.88);
+    padding: 28px 22px;
+    border-radius: 22px;
+    text-align: left;
+    border: 1px solid #f0e5fa;
+    box-shadow: 0 8px 25px #7147a411;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px #7147a422;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.purple { background: #eee2ff; }
+.pink { background: #ffe2f0; }
+.blue { background: #e0eaff; }
+.yellow { background: #fff0d7; }
+.green { background: #ddf8ee; }
+
+.feature-card h3 {
+    color: #65408f;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: #80758e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.portals {
+    padding: 75px 7%;
+    background:
+        radial-gradient(circle at 5% 30%,#e8d7ff,transparent 30%),
+        radial-gradient(circle at 95% 70%,#ffdced,transparent 30%),
+        linear-gradient(120deg,#f6eaff,#fff1f8,#eeeaff);
+}
+
+.portal-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 28px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.portal-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 26px;
+    background: rgba(255,255,255,0.83);
+    border: 1px solid white;
+    box-shadow: 0 12px 30px #7550a51c;
+    transition: 0.35s;
+}
+
+.portal-card:hover {
+    transform: translateY(-7px);
+}
+
+.portal-illustration {
+    min-width: 105px;
+    height: 125px;
+    display: grid;
+    place-items: center;
+    border-radius: 25px;
+    font-size: 66px;
+}
+
+.patient-art {
+    background: linear-gradient(140deg,#ffe0ef,#f5dfff);
+}
+
+.doctor-art {
+    background: linear-gradient(140deg,#dce7ff,#e8dcff);
+}
+
+.portal-info h3 {
+    font-size: 21px;
+    color: #59327f;
+    margin-bottom: 8px;
+}
+
+.portal-info p {
+    font-size: 12px;
+    color: #7c708b;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.portal-button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 3px 4px 3px 0;
+    transition: 0.3s;
+}
+
+.portal-login {
+    background: #803bc0;
+    color: white;
+}
+
+.portal-register {
+    border: 1px solid #a16ac9;
+    color: #793eaa;
+    background: white;
+}
+
+.portal-button:hover {
+    transform: translateY(-3px);
+}
+
+.about {
+    text-align: center;
+    padding: 65px 8%;
+    background: white;
+}
+
+.about p {
+    max-width: 760px;
+    margin: 18px auto 0;
+    color: #81748e;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+    color: white;
+    background: linear-gradient(110deg,#38204f,#71369a,#46245f);
+}
+
+footer h2 {
+    color: #f1d8ff;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #e4d5ef;
+    line-height: 2;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 650px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-art {
+        width: 85%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💗 MediPlus<span>AI</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#portals" class="nav-button">Get Started →</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <div class="tag">✦ SMARTER HEALTHCARE STARTS HERE</div>
+
+        <h1>
+            Your Health.<br>
+            Our Care.<br>
+            <span>One Platform.</span>
+        </h1>
+
+        <p>
+            Welcome to MediPlusAI, your smart healthcare companion.
+            Book appointments, organize your medical records and
+            understand your health information with the help of AI.
+        </p>
+
+        <a href="#portals" class="primary-button">
+            Explore MediPlusAI →
+        </a>
+    </div>
+
+    <div class="hero-art">
+
+        <div class="float-icon icon-one">💗</div>
+        <div class="float-icon icon-two">✚</div>
+        <div class="float-icon icon-three">📅</div>
+
+        <svg viewBox="0 0 540 420" xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#d9c5ff"/>
+                    <stop offset="100%" stop-color="#f8d8ed"/>
+                </linearGradient>
+                <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#dce8ff"/>
+                </linearGradient>
+            </defs>
+
+            <ellipse cx="275" cy="365" rx="235" ry="35" fill="#b99be8" opacity=".25"/>
+            <circle cx="270" cy="205" r="185" fill="url(#bg)" opacity=".8"/>
+            <circle cx="110" cy="170" r="27" fill="#fff" opacity=".5"/>
+            <circle cx="440" cy="95" r="18" fill="#fff" opacity=".65"/>
+
+            <!-- Patient body -->
+            <path d="M265 350 Q270 255 345 255 Q420 255 435 350 Z" fill="#f28dbb"/>
+            <path d="M290 300 Q345 270 390 300 L410 365 L275 365 Z" fill="#f7b5d2"/>
+
+            <!-- Patient neck and face -->
+            <rect x="325" y="205" width="48" height="65" rx="20" fill="#f4bd98"/>
+            <ellipse cx="350" cy="170" rx="69" ry="83" fill="#ffd0aa"/>
+            <path d="M283 165 Q270 75 350 75 Q430 75 420 178 Q402 130 382 117 Q350 145 291 133 Z" fill="#493044"/>
+            <path d="M284 165 Q265 245 310 260 L296 185 Z" fill="#493044"/>
+            <path d="M407 165 Q433 220 400 252 L415 178 Z" fill="#493044"/>
+
+            <!-- Patient eyes and smile -->
+            <ellipse cx="326" cy="175" rx="6" ry="9" fill="#38243b"/>
+            <ellipse cx="375" cy="175" rx="6" ry="9" fill="#38243b"/>
+            <circle cx="328" cy="172" r="2" fill="white"/>
+            <circle cx="377" cy="172" r="2" fill="white"/>
+            <path d="M337 207 Q351 222 367 207" fill="none" stroke="#b65e72" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="310" cy="195" r="10" fill="#f59caf" opacity=".5"/>
+            <circle cx="390" cy="195" r="10" fill="#f59caf" opacity=".5"/>
+
+            <!-- Doctor body -->
+            <path d="M65 360 Q75 225 160 225 Q250 225 260 360 Z" fill="url(#coat)" stroke="#c5c9ed" stroke-width="2"/>
+            <path d="M135 245 L160 285 L185 245 L205 360 L115 360 Z" fill="#6b91d8"/>
+            <path d="M135 245 L160 285 L185 245 L175 235 L145 235 Z" fill="#fff"/>
+
+            <!-- Doctor neck and head -->
+            <rect x="140" y="190" width="40" height="53" rx="15" fill="#eeb28e"/>
+            <ellipse cx="160" cy="145" rx="60" ry="72" fill="#f7c49e"/>
+            <path d="M100 145 Q90 60 165 65 Q230 65 220 150 Q210 105 180 98 Q145 120 105 112 Z" fill="#503248"/>
+            <path d="M105 125 Q70 170 105 235 Q125 250 120 190 Z" fill="#503248"/>
+            <path d="M210 110 Q245 150 220 210 L210 175 Z" fill="#503248"/>
+
+            <!-- Doctor face -->
+            <ellipse cx="140" cy="145" rx="5" ry="8" fill="#38243b"/>
+            <ellipse cx="180" cy="145" rx="5" ry="8" fill="#38243b"/>
+            <circle cx="141" cy="142" r="2" fill="white"/>
+            <circle cx="181" cy="142" r="2" fill="white"/>
+            <path d="M148 177 Q160 190 174 177" fill="none" stroke="#b65e72" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="125" cy="165" r="8" fill="#f59caf" opacity=".5"/>
+            <circle cx="195" cy="165" r="8" fill="#f59caf" opacity=".5"/>
+
+            <!-- Stethoscope -->
+            <path d="M130 250 Q125 300 160 305 Q195 300 190 250" fill="none" stroke="#5d70aa" stroke-width="5"/>
+            <circle cx="160" cy="310" r="9" fill="#718bd0"/>
+
+            <!-- Clipboard -->
+            <g transform="rotate(-8 240 265)">
+                <rect x="220" y="230" width="65" height="95" rx="8" fill="#7051b2"/>
+                <rect x="230" y="244" width="45" height="67" rx="4" fill="#fff"/>
+                <path d="M238 263 L245 270 L260 253" fill="none" stroke="#60b99c" stroke-width="4" stroke-linecap="round"/>
+                <path d="M238 282 H267 M238 294 H260" stroke="#b7a5d8" stroke-width="3" stroke-linecap="round"/>
+                <rect x="240" y="224" width="25" height="12" rx="5" fill="#e5d9ff"/>
+            </g>
+
+            <!-- Medical floating heart -->
+            <path d="M270 80 C245 50 205 85 270 135 C335 85 295 50 270 80" fill="#ef78ad"/>
+            <path d="M244 95 H258 L265 82 L275 109 L284 92 H298" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+
+        </svg>
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="eyebrow">WHAT WE OFFER</div>
+    <h2 class="section-title">Healthcare Made <span>Simpler</span></h2>
+    <p class="section-description">Everything you need to manage your healthcare journey.</p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon purple">📅</div>
+            <h3>Easy Appointments</h3>
+            <p>Book and manage appointments with doctors conveniently.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon pink">📁</div>
+            <h3>Medical Records</h3>
+            <p>Keep prescriptions, laboratory reports and medical documents organized.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon blue">🤖</div>
+            <h3>AI Health Assistant</h3>
+            <p>Understand medical terminology and prepare questions for your doctor.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon green">📊</div>
+            <h3>Health Insights</h3>
+            <p>Explore changes in your report values over time.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon yellow">🔔</div>
+            <h3>Appointment Reminders</h3>
+            <p>Stay informed about your upcoming appointments.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon purple">🔐</div>
+            <h3>Secure Access</h3>
+            <p>Access your healthcare information through your account.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="portals" id="portals">
+
+    <div class="portal-heading">
+        <div class="eyebrow">GET STARTED</div>
+        <h2 class="section-title">Welcome to <span>MediPlusAI</span></h2>
+        <p class="section-description">Choose your account type to continue.</p>
+    </div>
+
+    <div class="portal-grid">
+
+        <div class="portal-card">
+            <div class="portal-illustration patient-art">🧑🏻‍💻</div>
+
+            <div class="portal-info">
+                <h3>Patient Portal</h3>
+                <p>Manage your medical records, book appointments and explore your health information.</p>
+
+                <a href="/login/" class="portal-button portal-login">Patient Login</a>
+                <a href="/register/" class="portal-button portal-register">Register as Patient</a>
+            </div>
+        </div>
+
+        <div class="portal-card">
+            <div class="portal-illustration doctor-art">👩🏻‍⚕️</div>
+
+            <div class="portal-info">
+                <h3>Doctor Portal</h3>
+                <p>Access your professional dashboard and manage your healthcare activities.</p>
+
+                <a href="/doctor/login/" class="portal-button portal-login">Doctor Login</a>
+                <a href="/doctor/register/" class="portal-button portal-register">Register as Doctor</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="eyebrow">ABOUT US</div>
+    <h2 class="section-title">A Smarter Way to Manage Health</h2>
+
+    <p>
+        MediPlusAI brings patients and doctors together through a convenient
+        digital healthcare platform. Our goal is to make medical information
+        easier to organize, access and understand while supporting better
+        communication with healthcare professionals.
+    </p>
+</section>
+
+<footer>
+    <h2>💗 MediPlusAI</h2>
+    <p>Your Health. Our Care. One Platform.</p>
+    <p>© 2026 MediPlusAI. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

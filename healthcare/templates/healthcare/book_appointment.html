@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | MediPlusAI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eee7ff, #fce4f3, #e2efff);
+    padding: 35px 18px;
+    color: #40345e;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #7043bd;
+}
+
+.logo span {
+    color: #4b9ce5;
+}
+
+.topbar a {
+    text-decoration: none;
+    color: #7043bd;
+    font-weight: 700;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 45px #57458b20;
+    animation: appear .6s ease;
+}
+
+.hero {
+    background: linear-gradient(115deg, #6040a8, #8270d9, #579de0);
+    color: white;
+    border-radius: 20px;
+    padding: 27px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.hero p {
+    color: #eeeaff;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.form-title {
+    color: #65449e;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #67518e;
+    margin-bottom: 9px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e5dcf5;
+    border-radius: 12px;
+    background: #fbfaff;
+    color: #51436e;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #9270d7;
+    box-shadow: 0 0 0 3px #9270d720;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.row-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #7043bd, #568fe0);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px #7043bd35;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 22px #7043bd45;
+}
+
+.error {
+    background: #ffe7ed;
+    color: #b83258;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.info {
+    background: #f0edff;
+    color: #7153a7;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8b7ba8;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:550px) {
+    .booking-card { padding: 20px; }
+    .row-fields { grid-template-columns: 1fr; gap: 0; }
+    .hero h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="logo">MediPlus<span>AI</span> 💜</div>
+        <a href="{% url 'dashboard' %}">← Dashboard</a>
+    </div>
+
+    <main class="booking-card">
+
+        <section class="hero">
+            <h1>Book Your Appointment 🩺</h1>
+            <p>
+                Choose your preferred doctor and appointment slot.
+                Your request will be sent to the doctor for confirmation.
+            </p>
+        </section>
+
+        <h2 class="form-title">Appointment Details</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="doctor">Select Doctor</label>
+                <select name="doctor" id="doctor" required>
+                    <option value="">Choose a doctor</option>
+
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}">
+                        Dr. {{ doctor.user.first_name }} —
+                        {{ doctor.specialization }}
+                    </option>
+                    {% empty %}
+                    <option value="" disabled>No registered doctors available</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="row-fields">
+
+                <div class="field">
+                    <label for="appointment_date">Appointment Date</label>
+                    <input
+                        type="date"
+                        name="appointment_date"
+                        id="appointment_date"
+                        min="{{ today|date:'Y-m-d' }}"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="appointment_time">Appointment Time</label>
+                    <input
+                        type="time"
+                        name="appointment_time"
+                        id="appointment_time"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="reason">Reason for Appointment</label>
+                <textarea
+                    name="reason"
+                    id="reason"
+                    placeholder="Briefly describe why you want to consult the doctor..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit">Confirm Appointment Request →</button>
+
+        </form>
+
+        <div class="info">
+            💜 Your appointment will initially have Pending status.
+            The doctor can review and approve or reject your request.
+            Booking does not guarantee confirmation.
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 MediPlusAI | Your Health, Our Priority 💜
+    </footer>
+
+</div>
+
+</body>
+</html>

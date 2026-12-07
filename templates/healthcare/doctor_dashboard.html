@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard | MediPlusAI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(circle at 5% 10%, #e6ddff, transparent 30%),
+        radial-gradient(circle at 95% 90%, #dceaff, transparent 30%),
+        #f7f8ff;
+    color: #302b50;
+}
+
+header {
+    padding: 18px 6%;
+    background: rgba(255,255,255,.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px #51428b12;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #7043bd;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.logo span { color: #4b9ce5; }
+
+.header-right a {
+    text-decoration: none;
+    color: #6845a8;
+    font-weight: 700;
+    font-size: 14px;
+    margin-left: 15px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 22px;
+}
+
+.welcome {
+    padding: 38px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 85% 15%, #8cb7f4, transparent 35%),
+        linear-gradient(115deg,#48318f,#7250c6 55%,#598ed7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 14px 35px #55459b35;
+    overflow: hidden;
+}
+
+.welcome-label {
+    display: inline-block;
+    background: #ffffff25;
+    border: 1px solid #ffffff50;
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 11px;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.welcome h1 {
+    font-size: 31px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #e9e6ff;
+}
+
+.doctor-art {
+    font-size: 100px;
+    margin-right: 35px;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.section-title {
+    margin: 35px 0 18px;
+    font-size: 21px;
+    color: #4a3c79;
+    scroll-margin-top: 100px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 20px;
+    box-shadow: 0 7px 24px #51428b12;
+    border: 1px solid #eeeaff;
+}
+
+.stat-icon { font-size: 29px; margin-bottom: 13px; }
+
+.stat-card h3 {
+    color: #674da3;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    font-size: 25px;
+    color: #4b9ce5;
+    font-weight: 800;
+}
+
+.profile {
+    background: white;
+    border-radius: 23px;
+    padding: 28px;
+    box-shadow: 0 7px 25px #51428b12;
+    border: 1px solid #eeeaff;
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(140deg,#ded5ff,#d7e9ff);
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 39px;
+}
+
+.profile-top h3 {
+    color: #6444a0;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-top p {
+    color: #9286a4;
+    font-size: 13px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.detail {
+    background: #f8f7ff;
+    padding: 17px;
+    border-radius: 14px;
+    color: #6d6682;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    display: block;
+    color: #62449b;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+/* Quick access cards */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    display: block;
+    text-decoration: none;
+    background: white;
+    padding: 25px;
+    border-radius: 21px;
+    border: 1px solid #eeeaff;
+    box-shadow: 0 7px 25px #51428b12;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #51428b25;
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    margin-bottom: 17px;
+}
+
+.purple { background: #eee4ff; }
+.blue { background: #e0edff; }
+.pink { background: #ffe5f1; }
+.green { background: #ddf7ec; }
+.yellow { background: #fff1d7; }
+.teal { background: #dcf7f5; }
+
+.feature-card h3 {
+    color: #62459a;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: #8a829a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.panel {
+    background: white;
+    padding: 27px;
+    border-radius: 22px;
+    border: 1px solid #e8e5fa;
+    box-shadow: 0 7px 25px #51428b12;
+    scroll-margin-top: 100px;
+}
+
+.appointment-list {
+    display: grid;
+    gap: 20px;
+}
+
+.appointment-card {
+    background: #fff;
+    padding: 23px;
+    border-radius: 19px;
+    border: 1px solid #e8e5fa;
+    box-shadow: 0 5px 18px #51428b0d;
+}
+
+.appointment-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.appointment-top h3 {
+    color: #62449b;
+    font-size: 18px;
+}
+
+.status {
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.Pending { background: #fff1d7; color: #a36a00; }
+.Approved { background: #ddf7ec; color: #168456; }
+.Rejected { background: #ffe5e8; color: #c33c56; }
+.Completed { background: #e0edff; color: #386bb5; }
+
+.appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.appointment-detail {
+    background: #f8f7ff;
+    padding: 14px;
+    border-radius: 13px;
+    font-size: 13px;
+    color: #6d6682;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.appointment-detail strong {
+    display: block;
+    color: #62449b;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.reason {
+    background: #f1f5ff;
+    padding: 15px;
+    border-radius: 13px;
+    color: #6d6682;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.reason strong { color: #62449b; }
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-buttons form { display: inline-block; }
+
+.action-btn {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.approve-btn { background: #ddf7ec; color: #168456; }
+.reject-btn { background: #ffe5e8; color: #c33c56; }
+.complete-btn { background: #e0edff; color: #386bb5; }
+
+.empty-state {
+    text-align: center;
+    padding: 35px;
+    background: #f8f7ff;
+    border-radius: 16px;
+    color: #9289a5;
+    line-height: 1.9;
+}
+
+.patient-row, .notification-row {
+    padding: 17px;
+    border-radius: 14px;
+    background: #f8f7ff;
+    margin-bottom: 12px;
+    line-height: 1.8;
+    color: #6d6682;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.patient-row strong, .notification-row strong {
+    color: #62449b;
+}
+
+.info-note {
+    padding: 18px;
+    background: #f1f5ff;
+    border-radius: 14px;
+    color: #6d6682;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.records-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 20px;
+    background: linear-gradient(110deg,#7043bd,#598ed7);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.records-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #7043bd40;
+}
+
+.message {
+    padding: 14px 18px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+    background: #ddf7ec;
+    color: #168456;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9289a5;
+    font-size: 12px;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@media(max-width:750px) {
+    .stats { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: repeat(2,1fr); }
+    .doctor-art { font-size: 65px; margin-right: 0; }
+}
+
+@media(max-width:500px) {
+    .welcome { padding: 25px; }
+    .welcome h1 { font-size: 23px; }
+    .doctor-art { display: none; }
+    .feature-grid, .details-grid, .appointment-details {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MediPlus<span>AI</span> 💙</div>
+    <div class="header-right">
+        <a href="{% url 'home' %}">⌂ Home</a>
+        <a href="{% url 'logout' %}">Logout ↗</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <div>
+            <div class="welcome-label">✦ DOCTOR WORKSPACE</div>
+            <h1>Welcome, Dr. {{ doctor.user.first_name }}! 👋</h1>
+            <p>Your professional healthcare workspace.<br>
+            Manage appointments and stay connected with patients.</p>
+        </div>
+        <div class="doctor-art">👩🏻‍⚕️</div>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h2 class="section-title">📊 Dashboard Overview</h2>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Total Appointments</h3>
+            <p>{{ appointments.count }}</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <h3>My Patients</h3>
+            <p>{{ patient_count }}</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <h3>Pending Requests</h3>
+            <p>{{ pending_count }}</p>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="quick-access">✨ Quick Access</h2>
+
+    <section class="feature-grid">
+
+        <a href="#appointment-requests" class="feature-card">
+            <div class="feature-icon purple">📅</div>
+            <h3>Appointment Requests</h3>
+            <p>View and manage patient appointment requests.</p>
+        </a>
+
+        <a href="#patient-management" class="feature-card">
+            <div class="feature-icon blue">👥</div>
+            <h3>Patient Management</h3>
+            <p>View patients who have booked appointments.</p>
+        </a>
+
+        <a href="#medical-records" class="feature-card">
+            <div class="feature-icon pink">📋</div>
+            <h3>Medical Records</h3>
+            <p>Open the patient medical records workspace.</p>
+        </a>
+
+        <a href="#notifications" class="feature-card">
+            <div class="feature-icon green">🔔</div>
+            <h3>Notifications</h3>
+            <p>View appointment status updates.</p>
+        </a>
+
+        <a href="#practice-overview" class="feature-card">
+            <div class="feature-icon yellow">📈</div>
+            <h3>Practice Overview</h3>
+            <p>Review your appointment statistics.</p>
+        </a>
+
+        <a href="#my-profile" class="feature-card">
+            <div class="feature-icon teal">👤</div>
+            <h3>My Profile</h3>
+            <p>View your professional account information.</p>
+        </a>
+
+    </section>
+
+    <h2 class="section-title" id="appointment-requests">📅 Patient Appointment Requests</h2>
+
+    {% if appointments %}
+    <section class="appointment-list">
+
+        {% for appointment in appointments %}
+        <div class="appointment-card">
+
+            <div class="appointment-top">
+                <h3>👤 {{ appointment.patient.user.first_name }}</h3>
+                <span class="status {{ appointment.status }}">
+                    {{ appointment.status }}
+                </span>
+            </div>
+
+            <div class="appointment-details">
+                <div class="appointment-detail">
+                    <strong>✉️ Patient Email</strong>
+                    {{ appointment.patient.user.email }}
+                </div>
+                <div class="appointment-detail">
+                    <strong>📱 Patient Phone</strong>
+                    {{ appointment.patient.phone }}
+                </div>
+                <div class="appointment-detail">
+                    <strong>📅 Appointment Date</strong>
+                    {{ appointment.appointment_date|date:"d M Y" }}
+                </div>
+                <div class="appointment-detail">
+                    <strong>⏰ Appointment Time</strong>
+                    {{ appointment.appointment_time|time:"h:i A" }}
+                </div>
+            </div>
+
+            <div class="reason">
+                <strong>📝 Reason for Appointment</strong><br>
+                {{ appointment.reason }}
+            </div>
+
+            <div class="action-buttons">
+                {% if appointment.status == "Pending" %}
+
+                <form method="POST" action="{% url 'update_appointment_status' appointment.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="Approved">
+                    <button class="action-btn approve-btn" type="submit">✓ Approve</button>
+                </form>
+
+                <form method="POST" action="{% url 'update_appointment_status' appointment.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="Rejected">
+                    <button class="action-btn reject-btn" type="submit">✕ Reject</button>
+                </form>
+
+                {% elif appointment.status == "Approved" %}
+
+                <form method="POST" action="{% url 'update_appointment_status' appointment.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="Completed">
+                    <button class="action-btn complete-btn" type="submit">✓ Mark as Completed</button>
+                </form>
+
+                {% elif appointment.status == "Completed" %}
+                    <span class="action-btn complete-btn">✓ Appointment Completed</span>
+                {% elif appointment.status == "Rejected" %}
+                    <span class="action-btn reject-btn">✕ Appointment Rejected</span>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </section>
+    {% else %}
+    <section class="empty-state">
+        📅<br>
+        <strong>No Appointment Requests Yet</strong><br>
+        Patient requests will appear here when they book appointments.
+    </section>
+    {% endif %}
+
+    <h2 class="section-title" id="patient-management">👥 Patient Management</h2>
+
+    <section class="panel">
+        {% if appointments %}
+            {% for appointment in appointments %}
+                <div class="patient-row">
+                    <strong>👤 {{ appointment.patient.user.first_name }}</strong><br>
+                    Email: {{ appointment.patient.user.email }}<br>
+                    Phone: {{ appointment.patient.phone }}<br>
+                    Appointment status: {{ appointment.status }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">No patients have booked appointments yet.</div>
+        {% endif %}
+    </section>
+
+    <h2 class="section-title" id="medical-records">📋 Medical Records</h2>
+
+    <section class="panel">
+        <div class="info-note">
+            📁 <strong>Patient Medical Records Workspace</strong><br>
+            View prescriptions, laboratory reports and other documents
+            uploaded by patients who have appointments with you.
+
+            <br><br>
+
+            Access patient documents and download them for review.
+
+            <br><br>
+
+            <a href="{% url 'doctor_medical_records' %}" class="records-link">
+                📂 View Patient Records →
+            </a>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="notifications">🔔 Notifications</h2>
+
+    <section class="panel">
+        {% if appointments %}
+            {% for appointment in appointments %}
+                <div class="notification-row">
+                    <strong>📅 Appointment Update</strong><br>
+                    Patient {{ appointment.patient.user.first_name }} —
+                    appointment on {{ appointment.appointment_date|date:"d M Y" }}
+                    at {{ appointment.appointment_time|time:"h:i A" }}.<br>
+                    Current status: <strong>{{ appointment.status }}</strong>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">No appointment notifications yet.</div>
+        {% endif %}
+    </section>
+
+    <h2 class="section-title" id="practice-overview">📈 Practice Overview</h2>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Total Bookings</h3>
+            <p>{{ appointments.count }}</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <h3>Pending</h3>
+            <p>{{ pending_count }}</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💙</div>
+            <h3>Completed</h3>
+            <p>{{ appointments|length }}</p>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="my-profile">👨‍⚕️ My Professional Profile</h2>
+
+    <section class="profile">
+        <div class="profile-top">
+            <div class="avatar">👩🏻‍⚕️</div>
+            <div>
+                <h3>Dr. {{ doctor.user.first_name }}</h3>
+                <p>{{ doctor.specialization }}</p>
+            </div>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail">
+                <strong>✉️ Email Address</strong>
+                {{ doctor.user.email }}
+            </div>
+            <div class="detail">
+                <strong>📱 Phone Number</strong>
+                {{ doctor.phone }}
+            </div>
+            <div class="detail">
+                <strong>🎓 Qualification</strong>
+                {{ doctor.qualification }}
+            </div>
+            <div class="detail">
+                <strong>⭐ Experience</strong>
+                {{ doctor.experience }} years
+            </div>
+            <div class="detail">
+                <strong>🩺 Specialization</strong>
+                {{ doctor.specialization }}
+            </div>
+            <div class="detail">
+                <strong>💙 Account Type</strong>
+                Registered Doctor
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 MediPlusAI | Caring Through Technology 💙
+</footer>
+
+</body>
+</html>

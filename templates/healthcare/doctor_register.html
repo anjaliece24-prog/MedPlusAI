@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration | MediPlusAI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #eee7ff, #fce4f3);
+            padding: 30px 15px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(80, 40, 120, 0.12);
+        }
+
+        h1 {
+            color: #7045a5;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 13px 0 7px;
+            color: #444;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #9865cf;
+            box-shadow: 0 0 5px #e1c8fa;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #8050bb, #d16ba5);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #8050bb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #c0392b;
+            text-align: center;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+
+        <h1>Doctor Registration</h1>
+        <p class="subtitle">Join MediPlusAI as a healthcare professional.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+            <label>Specialization</label>
+            <input type="text" name="specialization" placeholder="e.g. Cardiologist" required>
+
+            <label>Qualification</label>
+            <input type="text" name="qualification" placeholder="e.g. MBBS, MD" required>
+
+            <label>Years of Experience</label>
+            <input type="number" name="experience" min="0" placeholder="Enter experience in years" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" placeholder="Confirm your password" required>
+
+            <button type="submit">Register as Doctor</button>
+        </form>
+
+        <p class="login-link">
+            Already registered? <a href="/login/">Login</a>
+        </p>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,856 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediPlusAI | Patient Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #8055d8;
+    --pink: #e98abf;
+    --dark: #392552;
+    --muted: #9587a5;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 10% 10%, #eadcff 0, transparent 30%),
+        radial-gradient(circle at 90% 40%, #ffdfed 0, transparent 28%),
+        radial-gradient(circle at 40% 100%, #dfeaff 0, transparent 35%),
+        #faf8ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background animation */
+
+.blob {
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: .55;
+    animation: floatBlob 12s ease-in-out infinite alternate;
+}
+
+.blob.one {
+    width: 260px;
+    height: 260px;
+    background: #d9baff;
+    top: 15%;
+    left: -130px;
+}
+
+.blob.two {
+    width: 300px;
+    height: 300px;
+    background: #ffcce5;
+    bottom: 5%;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+.blob.three {
+    width: 150px;
+    height: 150px;
+    background: #c8d9ff;
+    top: 55%;
+    left: 45%;
+    animation-delay: -3s;
+}
+
+@keyframes floatBlob {
+    to { transform: translate(40px,-35px) scale(1.15); }
+}
+
+/* Header */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 76px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid #ffffff;
+    box-shadow: 0 5px 25px #61418b0c;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #7546bd;
+    letter-spacing: -1px;
+}
+
+.logo span { color: #e77fb5; }
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    color: #765e8e;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav a:hover { color: #db75b2; }
+
+.logout {
+    padding: 11px 21px;
+    color: white !important;
+    background: linear-gradient(120deg,#8052d6,#bb70cb);
+    border-radius: 13px;
+    box-shadow: 0 7px 20px #8052d640;
+}
+
+.logout:hover {
+    transform: translateY(-3px);
+}
+
+/* Main layout */
+
+.container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 38px 0 19px;
+}
+
+.section-title h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    color: #4d3568;
+}
+
+.section-title span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #a28eaf;
+}
+
+/* Hero */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 310px;
+    padding: 45px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 32px;
+    color: white;
+    background: linear-gradient(115deg,#543394,#8252c8 48%,#d47eae);
+    box-shadow: 0 22px 55px #8052d63d;
+    animation: enter .8s ease both;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    border: 1px solid #ffffff40;
+    right: 100px;
+    top: -250px;
+    box-shadow: 0 0 0 35px #ffffff0c, 0 0 0 75px #ffffff09;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: #ffffff12;
+    right: -90px;
+    bottom: -170px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 610px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid #ffffff45;
+    border-radius: 30px;
+    background: #ffffff20;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    margin-bottom: 21px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #9dffd0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #9dffd0;
+    animation: blink 1.5s infinite;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px,4vw,43px);
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.hero h1 span { color: #ffe0f1; }
+
+.hero p {
+    color: #f0e5ff;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 21px;
+    color: #7145ac;
+    background: white;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px #32164b35;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 25px #32164b50;
+}
+
+.hero-art {
+    position: relative;
+    z-index: 2;
+    width: 230px;
+    height: 220px;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    width: 160px;
+    height: 160px;
+    border: 1px solid #ffffff75;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#ffffff40,#ffffff0a);
+    box-shadow: 0 0 50px #ffffff20,inset 0 0 30px #ffffff20;
+    animation: breathe 4s ease-in-out infinite;
+}
+
+.orbit-icon {
+    font-size: 77px;
+    animation: bob 3s ease-in-out infinite;
+    filter: drop-shadow(0 12px 12px #44226455);
+}
+
+.floating {
+    position: absolute;
+    padding: 12px 15px;
+    background: white;
+    color: #7950b1;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px #38205b30;
+    animation: bob 3s ease-in-out infinite;
+}
+
+.float-a { top: 10px; right: 0; }
+.float-b { bottom: 10px; left: 0; animation-delay: -1.5s; }
+
+/* Profile */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(18px);
+    border: 1px solid white;
+    border-radius: 23px;
+    box-shadow: 0 10px 35px #65418d12;
+    transition: .3s;
+}
+
+.profile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px #65418d20;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    background: linear-gradient(140deg,#e5d4ff,#ffdeee);
+}
+
+.profile h3 {
+    font-size: 18px;
+    color: #7044a6;
+    margin-bottom: 8px;
+}
+
+.profile p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Overview */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.stat {
+    position: relative;
+    overflow: hidden;
+    min-height: 170px;
+    padding: 24px;
+    border-radius: 24px;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid white;
+    box-shadow: 0 10px 30px #65418d10;
+    transition: .35s;
+    animation: enter .7s both;
+}
+
+.stat:nth-child(2) { animation-delay: .12s; }
+.stat:nth-child(3) { animation-delay: .24s; }
+
+.stat::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    right: -45px;
+    bottom: -70px;
+    background: var(--bubble);
+    transition: .4s;
+}
+
+.stat:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 38px #65418d22;
+}
+
+.stat:hover::after { transform: scale(1.4); }
+
+.stat-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+    background: var(--iconbg);
+}
+
+.stat h3 {
+    font-size: 15px;
+    color: #704d8e;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    font-size: 11px;
+    color: #9a8ba5;
+}
+
+.s1 { --bubble:#dfd0ff; --iconbg:#eee4ff; }
+.s2 { --bubble:#ffd8eb; --iconbg:#ffe7f1; }
+.s3 { --bubble:#cfeaff; --iconbg:#e3f2ff; }
+
+/* Feature cards */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    min-height: 205px;
+    padding: 25px;
+    border-radius: 24px;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(18px);
+    border: 1px solid white;
+    box-shadow: 0 9px 30px #65418d0c;
+    transition: .35s;
+    animation: enter .7s both;
+}
+
+.feature::before {
+    content: "";
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    right: -95px;
+    top: -110px;
+    background: var(--glow);
+    opacity: .6;
+    transition: .4s;
+}
+
+.feature:hover {
+    transform: translateY(-9px);
+    border-color: #dfcaf9;
+    box-shadow: 0 20px 42px #65418d20;
+}
+
+.feature:hover::before { transform: scale(1.7); }
+
+.feature-icon {
+    position: relative;
+    z-index: 1;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    background: var(--iconbg);
+    margin-bottom: 18px;
+    transition: .35s;
+}
+
+.feature:hover .feature-icon {
+    transform: rotate(-8deg) scale(1.12);
+}
+
+.feature h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 15px;
+    color: #63427f;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    position: relative;
+    z-index: 1;
+    color: #94859f;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.purple { --glow:#e1d0ff; --iconbg:#eee3ff; }
+.pink { --glow:#ffd8e9; --iconbg:#ffe4ef; }
+.blue { --glow:#d4e6ff; --iconbg:#e4efff; }
+.green { --glow:#d0f2df; --iconbg:#e1f8e9; }
+.yellow { --glow:#ffedc9; --iconbg:#fff2d9; }
+.teal { --glow:#c8f1eb; --iconbg:#def8f3; }
+
+.analytics {
+    background: linear-gradient(145deg,#ffffff,#f0e7ff);
+    border-color: #e2d3ff;
+}
+
+.analytics .feature-icon {
+    background: linear-gradient(135deg,#8455d5,#bd79dc);
+    color: white;
+    box-shadow: 0 8px 20px #8955c536;
+}
+
+.ai {
+    background: linear-gradient(135deg,#ede4ff,#e4f2ff 55%,#ffe7f2);
+    border-color: #ddceff;
+}
+
+.ai .feature-icon {
+    background: linear-gradient(135deg,#8250d1,#52b9e8);
+    color: white;
+    box-shadow: 0 8px 22px #8052d64a;
+}
+
+.ai-tag {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 13px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #ffffffc9;
+    color: #8056c1;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* Appointments */
+
+.appointment-box {
+    padding: 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid white;
+    box-shadow: 0 10px 30px #65418d10;
+    margin-bottom: 40px;
+}
+
+.appointment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px;
+    margin-top: 12px;
+    border-radius: 17px;
+    background: #ffffffc9;
+    border: 1px solid #f0e6fa;
+    transition: .3s;
+}
+
+.appointment-item:hover {
+    transform: translateX(5px);
+    background: white;
+    box-shadow: 0 8px 22px #65418d10;
+}
+
+.appointment-item h3 {
+    color: #69438e;
+    font-size: 14px;
+}
+
+.appointment-item p {
+    font-size: 11px;
+    color: #94859f;
+    margin-top: 8px;
+}
+
+.status {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: #eee5ff;
+    color: #7850b5;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    color: #9789a3;
+    font-size: 13px;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #a18eaf;
+    font-size: 11px;
+}
+
+/* Animations */
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes breathe {
+    50% { transform: scale(1.06); }
+}
+
+@keyframes blink {
+    50% { opacity: .35; }
+}
+
+/* Responsive */
+
+@media(max-width:850px) {
+    .features,.stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header { padding: 0 5%; }
+    .logo { font-size: 21px; }
+    .nav { gap: 12px; }
+    .nav a { font-size: 11px; }
+    .container { padding: 0 15px; margin: 23px auto; }
+    .hero { padding: 30px 24px; min-height: 240px; }
+    .hero-art { display: none; }
+    .features,.stats { grid-template-columns: 1fr; }
+    .section-title h2 { font-size: 18px; }
+    .section-title span { font-size: 8px; }
+    .appointment-item { align-items: flex-start; flex-direction: column; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="blob one"></div>
+<div class="blob two"></div>
+<div class="blob three"></div>
+
+<header>
+    <div class="logo">MediPlus<span>AI</span></div>
+    <nav class="nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a class="logout" href="{% url 'logout' %}">Logout ↗</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Welcome section -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">
+                <span class="dot"></span>
+                YOUR PERSONAL HEALTH SPACE
+            </div>
+
+            <h1>Welcome back,<br><span>{{ patient.user.username }}!</span> 💜</h1>
+
+            <p>Your health journey deserves attention and care.</p>
+            <p>Manage your appointments, medical records and health insights in one place.</p>
+
+            <a href="{% url 'health_analytics' %}" class="hero-button">
+                Explore Health Analytics →
+            </a>
+        </div>
+
+        <div class="hero-art">
+            <div class="orbit">
+                <div class="orbit-icon">🩺</div>
+            </div>
+            <div class="floating float-a">✨ Your Health</div>
+            <div class="floating float-b">💜 Stay Healthy</div>
+        </div>
+    </section>
+
+    <!-- Profile -->
+
+    <div class="section-title">
+        <h2>✦ Your Profile</h2>
+        <span>PERSONAL INFORMATION</span>
+    </div>
+
+    <section class="profile">
+        <div class="avatar">👤</div>
+        <div>
+            <h3>{{ patient.user.username }}</h3>
+            <p>✉️ {{ patient.user.email }}</p>
+            <p>📞 {{ patient.phone }}</p>
+        </div>
+    </section>
+
+    <!-- Overview -->
+
+    <div class="section-title">
+        <h2>✦ Quick Overview</h2>
+        <span>YOUR HEALTH AT A GLANCE</span>
+    </div>
+
+    <section class="stats">
+
+        <a class="stat s1" href="{% url 'book_appointment' %}">
+            <div class="stat-icon">📅</div>
+            <h3>Appointments</h3>
+            <p>{{ appointments|length }} appointment(s) booked</p>
+        </a>
+
+        <a class="stat s2" href="{% url 'patient_medical_records' %}">
+            <div class="stat-icon">📂</div>
+            <h3>Medical Records</h3>
+            <p>Explore your medical documents</p>
+        </a>
+
+        <a class="stat s3" href="{% url 'upload_medical_record' %}">
+            <div class="stat-icon">📤</div>
+            <h3>Upload Records</h3>
+            <p>Add your latest medical documents</p>
+        </a>
+
+    </section>
+
+    <!-- Feature cards -->
+
+    <div class="section-title">
+        <h2>✦ Explore Your Healthcare</h2>
+        <span>YOUR DIGITAL HEALTH TOOLS</span>
+    </div>
+
+    <section class="features">
+
+        <a class="feature purple" href="{% url 'book_appointment' %}">
+            <div class="feature-icon">🩺</div>
+            <h3>Book Appointment</h3>
+            <p>Schedule a consultation with a doctor and manage your appointments.</p>
+        </a>
+
+        <a class="feature pink" href="{% url 'patient_medical_records' %}">
+            <div class="feature-icon">📋</div>
+            <h3>My Medical Records</h3>
+            <p>Access your prescriptions and uploaded medical documents.</p>
+        </a>
+
+        <a class="feature blue" href="{% url 'upload_medical_record' %}">
+            <div class="feature-icon">📤</div>
+            <h3>Upload Medical Record</h3>
+            <p>Upload prescriptions, laboratory reports and other documents.</p>
+        </a>
+
+        <a class="feature green" href="{% url 'patient_medical_records' %}">
+            <div class="feature-icon">💊</div>
+            <h3>Prescriptions</h3>
+            <p>View your available prescriptions and medical documents.</p>
+        </a>
+
+        <a class="feature yellow" href="{% url 'patient_medical_records' %}">
+            <div class="feature-icon">🧪</div>
+            <h3>Lab Reports</h3>
+            <p>Access your uploaded laboratory reports in one place.</p>
+        </a>
+
+        <a class="feature teal" href="{% url 'compare_medical_reports' %}">
+            <div class="feature-icon">📊</div>
+            <h3>Compare Medical Reports</h3>
+            <p>Compare previous and latest laboratory reports and track changes in your test values.</p>
+        </a>
+
+        <a class="feature analytics" href="{% url 'health_analytics' %}">
+            <div class="feature-icon">📈</div>
+            <h3>Health Analytics Dashboard</h3>
+            <p>Explore graphs, analyzed reports and laboratory test trends over time.</p>
+        </a>
+
+        <a class="feature ai" href="{% url 'ai_assistant_page' %}">
+            <div class="feature-icon">🤖</div>
+            <h3>Gemini AI Health Assistant</h3>
+            <p>Ask general health questions and understand medical terminology with your AI assistant.</p>
+            <span class="ai-tag">✦ POWERED BY GOOGLE GEMINI</span>
+        </a>
+
+    </section>
+
+    <!-- Appointments -->
+
+    <div class="section-title">
+        <h2>✦ Your Appointments</h2>
+        <span>CONSULTATION DETAILS</span>
+    </div>
+
+    <section class="appointment-box">
+
+        {% for appointment in appointments %}
+
+        <div class="appointment-item">
+            <div>
+                <h3>Dr. {{ appointment.doctor.user.username }}</h3>
+                <p>
+                    📅 {{ appointment.appointment_date }}
+                    &nbsp; | &nbsp;
+                    🕒 {{ appointment.appointment_time }}
+                </p>
+            </div>
+
+            <span class="status">
+                {{ appointment.status|default:"Pending" }}
+            </span>
+        </div>
+
+        {% empty %}
+
+        <p class="empty">
+            🌸 You haven't booked any appointments yet.
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+    💜 MediPlusAI — Your health journey matters to us.
+</footer>
+
+</body>
+</html>

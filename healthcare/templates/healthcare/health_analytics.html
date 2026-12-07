@@ -1,0 +1,1517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPlusAI | Health Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #40345d;
+            background:
+                radial-gradient(ellipse at 50% 15%, #ffffff 0%, transparent 40%),
+                linear-gradient(135deg, #e8e3ff, #f6eaff 48%, #fceaf4);
+            overflow-x: hidden;
+        }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: .35;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #a88bff;
+            top: 10%;
+            left: -130px;
+        }
+
+        body::after {
+            background: #ffb7dc;
+            right: -120px;
+            bottom: 5%;
+        }
+
+        header {
+            width: 95%;
+            max-width: 1500px;
+            margin: 20px auto 0;
+            padding: 15px 24px;
+            border: 1px solid #ffffffb8;
+            border-radius: 22px;
+            background: #ffffff91;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 35px #7863a51b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 5;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 850;
+            color: #7554d8;
+            letter-spacing: -.7px;
+        }
+
+        .logo span {
+            color: #e17bad;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #776b91;
+            font-size: 12px;
+            font-weight: 650;
+            padding: 10px 15px;
+            border-radius: 30px;
+            transition: .3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: white;
+            background: linear-gradient(120deg, #9272f4, #b28af4);
+            box-shadow: 0 5px 15px #9574ed55;
+        }
+
+        .profile-pill {
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: #f1ebff;
+            color: #7554b5;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1500px;
+            margin: 28px auto;
+        }
+
+        .welcome {
+            margin: 25px 8px;
+            animation: fadeUp .8s ease both;
+        }
+
+        .welcome small {
+            color: #8d7ca7;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .welcome h1 {
+            font-size: clamp(25px, 3vw, 36px);
+            color: #40315e;
+            margin: 8px 0;
+            letter-spacing: -1px;
+        }
+
+        .welcome h1 span {
+            color: #936cf0;
+        }
+
+        .welcome p {
+            color: #9385a6;
+            font-size: 13px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 245px minmax(300px, 1fr) 255px;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .glass {
+            background: #ffffffa8;
+            border: 1px solid #ffffffd9;
+            border-radius: 23px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 10px 35px #7359a51a;
+        }
+
+        .left-panel, .right-panel {
+            padding: 19px;
+            animation: fadeUp .8s ease both;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 17px;
+        }
+
+        .panel-heading h2 {
+            font-size: 14px;
+            color: #5d4a7c;
+        }
+
+        .tiny-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #54c9a6;
+            box-shadow: 0 0 10px #54c9a6;
+            animation: dotPulse 2s infinite;
+        }
+
+        .metric {
+            padding: 17px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #ffffff, #f5efff);
+            border: 1px solid #eee5ff;
+            margin-bottom: 13px;
+            transition: .3s;
+        }
+
+        .metric:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px #9477c52a;
+        }
+
+        .metric-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .metric-icon {
+            width: 33px;
+            height: 33px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: #eee6ff;
+            font-size: 16px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #9284a5;
+            font-weight: 650;
+        }
+
+        .metric-number {
+            font-size: 30px;
+            font-weight: 850;
+            color: #51406f;
+        }
+
+        .metric-note {
+            font-size: 10px;
+            color: #a095b0;
+            margin-top: 4px;
+        }
+
+        .progress-track {
+            height: 7px;
+            background: #e9e2f5;
+            border-radius: 20px;
+            margin-top: 13px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #9471ef, #e58cce);
+            animation: fillBar 1.5s ease forwards;
+        }
+
+        /* CENTRAL AI VISUALIZATION */
+
+        .center-panel {
+            min-height: 495px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+            background:
+                radial-gradient(circle at 50% 48%, #ffffff 0%, #f3eaff 48%, #e8dcff 100%);
+            animation: fadeUp 1s ease both;
+        }
+
+        .center-panel::before {
+            content: "";
+            position: absolute;
+            width: 390px;
+            height: 390px;
+            border: 1px solid #ffffffb0;
+            border-radius: 50%;
+            animation: rotate 35s linear infinite;
+        }
+
+        .center-panel::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px dashed #b9a2ed77;
+            border-radius: 50%;
+            animation: rotate 25s linear infinite reverse;
+        }
+
+        .center-label {
+            z-index: 2;
+            text-align: center;
+            color: #8c76b3;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .orb-stage {
+            position: relative;
+            z-index: 2;
+            width: 340px;
+            max-width: 90%;
+            height: 340px;
+            display: grid;
+            place-items: center;
+        }
+
+        .orb-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #a77cff;
+            filter: blur(60px);
+            opacity: .45;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        .orb-ring {
+            position: absolute;
+            border: 1px solid #a78bfa88;
+            border-radius: 50%;
+            animation: ringPulse 4s ease-in-out infinite;
+        }
+
+        .ring-one {
+            width: 230px;
+            height: 230px;
+        }
+
+        .ring-two {
+            width: 280px;
+            height: 280px;
+            animation-delay: 1s;
+        }
+
+        .ring-three {
+            width: 325px;
+            height: 325px;
+            border-style: dashed;
+            animation-delay: 2s;
+        }
+
+        .ai-orb-large {
+            position: relative;
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 32% 25%,
+                    #ffffff 0%,
+                    #e9ddff 13%,
+                    #b89aff 34%,
+                    #9270f2 58%,
+                    #6541c7 82%,
+                    #4d32a5 100%);
+            box-shadow:
+                0 0 30px #a47bff88,
+                0 0 70px #a47bff66,
+                inset -15px -18px 30px #4930a866,
+                inset 12px 10px 25px #ffffffaa;
+            animation: orbFloat 4s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .orb-shine {
+            position: absolute;
+            width: 85px;
+            height: 48px;
+            border-radius: 50%;
+            background: #ffffffa8;
+            filter: blur(13px);
+            top: 24px;
+            left: 30px;
+            transform: rotate(-35deg);
+        }
+
+        .orb-core {
+            position: absolute;
+            width: 80px;
+            height: 115px;
+            border: 10px solid #ffffff55;
+            border-left-color: #6842d8;
+            border-right-color: #d7c5ff;
+            border-radius: 50%;
+            transform: rotate(38deg);
+            top: 30px;
+            left: 48px;
+            box-shadow: 0 0 22px #ffffff88;
+        }
+
+        .orb-wave {
+            position: absolute;
+            width: 135px;
+            height: 135px;
+            border: 2px solid #ffffff55;
+            border-radius: 43% 57% 60% 40%;
+            top: 20px;
+            left: 20px;
+            transform: rotate(35deg);
+            animation: waveRotate 8s linear infinite;
+        }
+
+        .orb-caption {
+            position: absolute;
+            bottom: 0;
+            color: #8062bd;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .floating-card {
+            position: absolute;
+            z-index: 3;
+            padding: 11px 14px;
+            background: #ffffffdf;
+            backdrop-filter: blur(15px);
+            border: 1px solid white;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px #7359a52b;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card small {
+            display: block;
+            color: #9989ac;
+            font-size: 9px;
+            margin-bottom: 5px;
+        }
+
+        .floating-card strong {
+            font-size: 17px;
+            color: #654d92;
+        }
+
+        .float-one {
+            left: 3%;
+            top: 20%;
+        }
+
+        .float-two {
+            right: 3%;
+            top: 35%;
+            animation-delay: 1s;
+        }
+
+        .float-three {
+            left: 8%;
+            bottom: 12%;
+            animation-delay: 2s;
+        }
+
+        .heart-caption {
+            z-index: 2;
+            text-align: center;
+            margin-top: 3px;
+        }
+
+        .heart-caption h2 {
+            font-size: 19px;
+            color: #5b477e;
+        }
+
+        .heart-caption p {
+            font-size: 11px;
+            color: #9585aa;
+            margin-top: 5px;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-box {
+            background: linear-gradient(145deg, #f8f3ff, #fff0f8);
+            border: 1px solid #f0e3ff;
+            border-radius: 17px;
+            padding: 17px;
+            margin-bottom: 14px;
+        }
+
+        .summary-box h3 {
+            color: #665082;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .summary-box p {
+            color: #9585a8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .summary-number {
+            font-size: 27px;
+            font-weight: 850;
+            color: #7657c6;
+        }
+
+        .ai-box {
+            flex: 1;
+            min-height: 210px;
+            padding: 19px;
+            border-radius: 19px;
+            background: linear-gradient(145deg, #8668e8, #b17de5 65%, #e58fbd);
+            color: white;
+            box-shadow: 0 10px 25px #9c72d844;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-box::before {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #ffffff20;
+            border-radius: 50%;
+            top: -80px;
+            right: -45px;
+        }
+
+        .ai-orb-small {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 30% 25%, #ffffff, #d6c1ff 38%, #8659dd 75%);
+            box-shadow: 0 0 30px #ffffff75, inset 0 0 15px #ffffff;
+            color: #7654d0;
+            font-size: 29px;
+            margin-bottom: 13px;
+            animation: orbFloat 3s ease-in-out infinite;
+        }
+
+        .ai-box h2 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .ai-box p {
+            font-size: 10px;
+            color: #f7eaff;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .ai-button {
+            text-decoration: none;
+            color: #7655c1;
+            background: white;
+            border-radius: 30px;
+            padding: 10px 17px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .ai-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px #57368b55;
+        }
+
+        /* GRAPHS AND REPORTS */
+
+        .section {
+            margin-top: 22px;
+            padding: 24px;
+            animation: fadeUp .9s ease both;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 7px;
+        }
+
+        .section-title h2 {
+            color: #584573;
+            font-size: 19px;
+        }
+
+        .section-title span {
+            font-size: 10px;
+            font-weight: 750;
+            color: #8769c8;
+            background: #f0e9ff;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        .section-description {
+            color: #9a8ca9;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            padding: 19px;
+            background: linear-gradient(145deg, #ffffff, #faf6ff);
+            border: 1px solid #eee5fa;
+            border-radius: 19px;
+            transition: .3s;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px #7655a51c;
+        }
+
+        .chart-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-title h3 {
+            color: #665184;
+            font-size: 13px;
+        }
+
+        .chart-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #f0e8ff;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 245px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 42px 15px;
+            border-radius: 18px;
+            background: #faf6ff;
+            color: #8d7da1;
+        }
+
+        .empty-state .emoji {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+            color: #665184;
+        }
+
+        .empty-state p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 510px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0eaf6;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f7f2ff;
+            color: #806c9b;
+            font-weight: 750;
+        }
+
+        td {
+            color: #6e5d83;
+        }
+
+        tbody tr:hover {
+            background: #fcf8ff;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e3f8ef;
+            color: #26916e;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .view-link {
+            color: #8761d3;
+            text-decoration: none;
+            font-weight: 750;
+        }
+
+        .view-link:hover {
+            color: #df76b1;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin: 22px 0;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 17px;
+            color: white;
+            background: linear-gradient(110deg, #8261df, #b17ce7);
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 750;
+            box-shadow: 0 6px 15px #9470d533;
+            transition: .3s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .action-btn.secondary {
+            color: #795bb5;
+            background: #ffffffc9;
+            border: 1px solid #e8ddf7;
+            box-shadow: none;
+        }
+
+        .notice {
+            padding: 15px 18px;
+            background: #ffffff91;
+            border: 1px solid #ffffff;
+            border-radius: 14px;
+            color: #9687a7;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #a091b0;
+            font-size: 11px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes orbFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-12px) scale(1.035);
+            }
+        }
+
+        @keyframes ringPulse {
+            0%, 100% {
+                transform: scale(.94);
+                opacity: .35;
+            }
+            50% {
+                transform: scale(1.06);
+                opacity: .9;
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: .35;
+                transform: scale(.9);
+            }
+            50% {
+                opacity: .7;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes waveRotate {
+            to {
+                transform: rotate(395deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fillBar {
+            to {
+                width: var(--bar-width, 70%);
+            }
+        }
+
+        @keyframes dotPulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 10px #54c9a6;
+            }
+            50% {
+                opacity: .45;
+                box-shadow: 0 0 18px #54c9a6;
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1050px) {
+            .main-grid {
+                grid-template-columns: 220px minmax(280px, 1fr);
+            }
+
+            .right-panel {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+
+            .right-panel .panel-heading {
+                grid-column: 1 / -1;
+                margin-bottom: 0;
+            }
+
+            .ai-box {
+                min-height: 190px;
+            }
+        }
+
+        @media(max-width: 720px) {
+            header {
+                padding: 14px;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .center-panel {
+                min-height: 460px;
+                grid-row: 1;
+            }
+
+            .left-panel {
+                grid-row: 2;
+            }
+
+            .right-panel {
+                grid-row: 3;
+                display: flex;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .orb-stage {
+                height: 310px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .container, header {
+                width: 94%;
+            }
+
+            nav {
+                gap: 2px;
+            }
+
+            nav a {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+            .float-one {
+                left: 0;
+            }
+
+            .float-two {
+                right: 0;
+            }
+
+            .float-three {
+                left: 2%;
+            }
+
+            .floating-card {
+                padding: 9px 10px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ MediPlus<span>AI</span></div>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'patient_medical_records' %}">My Records</a>
+        <a href="{% url 'compare_medical_reports' %}">Compare</a>
+        <a href="{% url 'ai_assistant_page' %}">AI Assistant</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="profile-pill">✦ Health Space</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <small>GOOD TO SEE YOU AGAIN ✨</small>
+        <h1>Your <span>Health</span> at a Glance</h1>
+        <p>Your medical journey, brought together in one beautiful space.</p>
+    </section>
+
+    <section class="main-grid">
+
+        <!-- LEFT SIDE: DATABASE STATISTICS -->
+
+        <aside class="glass left-panel">
+
+            <div class="panel-heading">
+                <h2>♡ Health Overview</h2>
+                <span class="tiny-dot"></span>
+            </div>
+
+            <div class="metric">
+                <div class="metric-top">
+                    <span class="metric-label">Total Medical Records</span>
+                    <div class="metric-icon">📁</div>
+                </div>
+
+                <div class="metric-number count-up"
+                     data-value="{{ total_records }}">0</div>
+
+                <div class="metric-note">Records in your account</div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" style="--bar-width: 85%"></div>
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-top">
+                    <span class="metric-label">Analyzed Reports</span>
+                    <div class="metric-icon">🧪</div>
+                </div>
+
+                <div class="metric-number count-up"
+                     data-value="{{ analyzed_reports }}">0</div>
+
+                <div class="metric-note">Successfully analyzed reports</div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" style="--bar-width: 75%"></div>
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-top">
+                    <span class="metric-label">Pending Reports</span>
+                    <div class="metric-icon">⏳</div>
+                </div>
+
+                <div class="metric-number count-up"
+                     data-value="{{ pending_reports }}">0</div>
+
+                <div class="metric-note">Waiting for analysis</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-top">
+                    <span class="metric-label">Failed Analyses</span>
+                    <div class="metric-icon">⚠️</div>
+                </div>
+
+                <div class="metric-number count-up"
+                     data-value="{{ failed_reports }}">0</div>
+
+                <div class="metric-note">Reports needing attention</div>
+            </div>
+
+        </aside>
+
+        <!-- CENTRE: ANIMATED AI ORB -->
+
+        <section class="glass center-panel">
+
+            <div class="center-label">
+                YOUR PERSONAL HEALTH SPACE
+            </div>
+
+            <div class="floating-card float-one">
+                <small>📁 Medical Records</small>
+                <strong>{{ total_records }}</strong>
+            </div>
+
+            <div class="floating-card float-two">
+                <small>🧪 Analyzed Reports</small>
+                <strong>{{ analyzed_reports }}</strong>
+            </div>
+
+            <div class="floating-card float-three">
+                <small>📈 Test Trends</small>
+                <strong>{{ chart_data|length }}</strong>
+            </div>
+
+            <div class="orb-stage">
+
+                <div class="orb-glow"></div>
+
+                <div class="orb-ring ring-one"></div>
+                <div class="orb-ring ring-two"></div>
+                <div class="orb-ring ring-three"></div>
+
+                <div class="ai-orb-large">
+                    <div class="orb-shine"></div>
+                    <div class="orb-core"></div>
+                    <div class="orb-wave"></div>
+                </div>
+
+                <div class="orb-caption">
+                    ✦ MEDIPLUS INTELLIGENCE
+                </div>
+
+            </div>
+
+            <div class="heart-caption">
+                <h2>Your Health, Connected</h2>
+                <p>Every report tells part of your health story.</p>
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE: AI ASSISTANT -->
+
+        <aside class="glass right-panel">
+
+            <div class="panel-heading">
+                <h2>✦ Your Health Companion</h2>
+                <span class="tiny-dot"></span>
+            </div>
+
+            <div class="summary-box">
+                <h3>📊 Laboratory Trends</h3>
+
+                <div class="summary-number">
+                    {{ chart_data|length }}
+                </div>
+
+                <p>Test trends available from your analyzed report history.</p>
+            </div>
+
+            <div class="summary-box">
+                <h3>✓ Report Analysis</h3>
+
+                <div class="summary-number">
+                    {{ analyzed_reports }}
+                </div>
+
+                <p>Reports successfully processed by your AI analysis system.</p>
+            </div>
+
+            <div class="ai-box">
+
+                <div class="ai-orb-small">✦</div>
+
+                <h2>Meet Your AI Assistant</h2>
+
+                <p>
+                    Need help understanding a medical term
+                    or preparing questions for your doctor?
+                </p>
+
+                <a href="{% url 'ai_assistant_page' %}" class="ai-button">
+                    Ask MediPlusAI →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+    <!-- LABORATORY GRAPHS -->
+
+    <section class="glass section">
+
+        <div class="section-title">
+            <h2>✧ Laboratory Test Trends</h2>
+            <span>YOUR REPORT HISTORY</span>
+        </div>
+
+        <p class="section-description">
+            Explore how your recorded laboratory values change across
+            report dates. Each graph uses readings of the same test
+            with matching units.
+        </p>
+
+        {% if chart_data %}
+
+            <div class="chart-grid">
+
+                {% for chart in chart_data %}
+
+                    <div class="chart-card">
+
+                        <div class="chart-title">
+                            <h3>{{ chart.label }} ({{ chart.unit }})</h3>
+                            <div class="chart-icon">📈</div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="chart{{ forloop.counter }}"></canvas>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="emoji">📊</div>
+
+                <h3>Your trends will appear here</h3>
+
+                <p>
+                    Analyze at least two laboratory reports containing
+                    the same test and unit to see your graphs.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- RECENT REPORTS -->
+
+    <section class="glass section">
+
+        <div class="section-title">
+            <h2>✧ Recent Analyzed Reports</h2>
+            <span>LATEST 5 REPORTS</span>
+        </div>
+
+        <p class="section-description">
+            Your latest successfully analyzed laboratory reports.
+        </p>
+
+        {% if recent_reports %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Report Name</th>
+                            <th>Uploaded Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for report in recent_reports %}
+
+                            <tr>
+
+                                <td>{{ report.medical_record.title }}</td>
+
+                                <td>
+                                    {{ report.medical_record.uploaded_at|date:"d M Y" }}
+                                </td>
+
+                                <td>
+                                    <span class="status">✓ Completed</span>
+                                </td>
+
+                                <td>
+                                    <a class="view-link"
+                                       href="{% url 'report_analysis' report.medical_record.id %}">
+                                        View Report →
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="emoji">📄</div>
+                <h3>No analyzed reports yet</h3>
+                <p>Your completed reports will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="actions">
+
+        <a href="{% url 'patient_medical_records' %}"
+           class="action-btn">
+            📁 View Medical Records
+        </a>
+
+        <a href="{% url 'compare_medical_reports' %}"
+           class="action-btn secondary">
+            📊 Compare Reports
+        </a>
+
+        <a href="{% url 'upload_medical_record' %}"
+           class="action-btn secondary">
+            ＋ Upload New Report
+        </a>
+
+    </div>
+
+    <div class="notice">
+        💜 Health information displayed here is for informational purposes
+        only. Graphs visualize recorded laboratory values and do not provide
+        a medical diagnosis. Always discuss your results with a qualified
+        healthcare professional.
+    </div>
+
+</main>
+
+<footer>
+    💜 MediPlusAI — Your Health, Beautifully Connected.
+</footer>
+
+{{ chart_data|json_script:"health-chart-data" }}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Animate dashboard statistic numbers
+
+    document.querySelectorAll(".count-up").forEach(counter => {
+
+        const target = Number(counter.dataset.value) || 0;
+        const startTime = performance.now();
+        const duration = 1100;
+
+        function animate(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration, 1
+            );
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            counter.textContent = Math.floor(target * eased);
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                counter.textContent = target;
+            }
+        }
+
+        requestAnimationFrame(animate);
+    });
+
+    // Read actual chart data supplied by Django
+
+    const dataElement = document.getElementById("health-chart-data");
+
+    if (!dataElement) return;
+
+    const chartItems = JSON.parse(dataElement.textContent);
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js could not load. Check your internet connection.");
+        return;
+    }
+
+    const colors = [
+        "#9472ed",
+        "#e57fb4",
+        "#42b7a7",
+        "#f0a05e",
+        "#648fe0",
+        "#bd78d5",
+        "#49a9c7",
+        "#e47d82"
+    ];
+
+    Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+    Chart.defaults.color = "#9284a5";
+
+    chartItems.forEach((item, index) => {
+
+        const canvas = document.getElementById("chart" + (index + 1));
+
+        if (!canvas || !item.points || item.points.length === 0) {
+            return;
+        }
+
+        const ctx = canvas.getContext("2d");
+        const color = colors[index % colors.length];
+
+        const gradient = ctx.createLinearGradient(0, 0, 0, 250);
+
+        gradient.addColorStop(0, color + "55");
+        gradient.addColorStop(1, color + "03");
+
+        new Chart(ctx, {
+
+            type: "line",
+
+            data: {
+                labels: item.points.map(point => point.date),
+
+                datasets: [{
+                    label: item.label,
+
+                    data: item.points.map(point => point.value),
+
+                    borderColor: color,
+                    backgroundColor: gradient,
+
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.42,
+
+                    pointRadius: 5,
+                    pointHoverRadius: 9,
+
+                    pointBackgroundColor: "#ffffff",
+                    pointBorderColor: color,
+                    pointBorderWidth: 3,
+
+                    pointHoverBackgroundColor: color,
+                    pointHoverBorderColor: "#ffffff"
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                animation: {
+                    duration: 1700,
+                    easing: "easeOutQuart"
+                },
+
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        backgroundColor: "#51406f",
+                        titleColor: "#ffffff",
+                        bodyColor: "#f8edff",
+                        padding: 12,
+                        cornerRadius: 10,
+                        displayColors: false,
+
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + " " + item.unit;
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+
+                    x: {
+
+                        grid: {
+                            display: false
+                        },
+
+                        border: {
+                            display: false
+                        },
+
+                        ticks: {
+                            color: "#9889a9"
+                        },
+
+                        title: {
+                            display: true,
+                            text: "Report Date",
+                            color: "#9284a5"
+                        }
+                    },
+
+                    y: {
+
+                        beginAtZero: false,
+
+                        grid: {
+                            color: "#eee8f5"
+                        },
+
+                        border: {
+                            display: false
+                        },
+
+                        ticks: {
+                            color: "#9889a9"
+                        }
+                    }
+                }
+            }
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

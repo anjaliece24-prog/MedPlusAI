@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Analysis | MediPlusAI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, #eadfff, transparent 35%),
+        radial-gradient(circle at 90% 90%, #dceaff, transparent 35%),
+        #f8f7ff;
+    color: #443766;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px #51428b12;
+}
+
+.logo {
+    color: #7043bd;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #4b9ce5;
+}
+
+header a {
+    color: #7043bd;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(115deg,#48318f,#7250c6 55%,#598ed7);
+    color: white;
+    padding: 32px;
+    border-radius: 23px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 30px #6045a52b;
+}
+
+.hero h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #eee9ff;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 7px 25px #51428b12;
+    border: 1px solid #eee8ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #51428b20;
+}
+
+.card h2 {
+    color: #62449b;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.record-title {
+    color: #7043bd;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #e8f6ed;
+    color: #26834b;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee8ff;
+    font-size: 13px;
+}
+
+th {
+    color: #7043bd;
+    background: #f5f0ff;
+}
+
+td {
+    color: #625879;
+}
+
+.summary {
+    color: #625879;
+    line-height: 1.9;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+.notice {
+    background: #edf5ff;
+    color: #56749c;
+    padding: 17px;
+    border-radius: 13px;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    border: 1px solid #dceaff;
+}
+
+.empty {
+    text-align: center;
+    color: #9289a5;
+    padding: 25px;
+}
+
+.back-btn {
+    display: inline-block;
+    background: linear-gradient(110deg,#7043bd,#598ed7);
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #7043bd40;
+}
+
+.pdf-section {
+    background: linear-gradient(120deg,#f4efff,#edf5ff);
+    border: 1px solid #e2d8ff;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.pdf-info h2 {
+    color: #62449b;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.pdf-info p {
+    color: #776b91;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 15px 23px;
+    background: linear-gradient(110deg,#7043bd,#4b91d5);
+    color: white;
+    text-decoration: none;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 7px 18px #7043bd35;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.pdf-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px #7043bd50;
+}
+
+.pdf-icon {
+    font-size: 19px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9289a5;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .pdf-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pdf-btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MediPlus<span>AI</span></div>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>AI Medical Report Analysis</h1>
+        <p>
+            Understand your laboratory reports with simple explanations
+            powered by Google Gemini.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Document Information</h2>
+
+        <p class="record-title">{{ record.title }}</p>
+
+        <p>Category: {{ record.record_type }}</p>
+
+        <p>
+            Uploaded:
+            {{ record.uploaded_at|date:"d M Y, h:i A" }}
+        </p>
+
+        {% if report %}
+            <br>
+            <span class="status">{{ report.status }}</span>
+        {% endif %}
+    </section>
+
+    {% if report and report.status == "Completed" %}
+
+        <section class="card">
+            <h2>Extracted Test Results</h2>
+
+            {% if report.extracted_data %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Test Name</th>
+                                <th>Value</th>
+                                <th>Unit</th>
+                                <th>Reference Range</th>
+                                <th>Flag</th>
+                                <th>Explanation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for test in report.extracted_data %}
+                            <tr>
+                                <td>{{ test.test_name|default:"Not available" }}</td>
+                                <td>{{ test.value|default:"Not available" }}</td>
+                                <td>{{ test.unit|default:"Not specified" }}</td>
+                                <td>{{ test.reference_range|default:"Not provided" }}</td>
+                                <td>{{ test.flag|default:"Not specified" }}</td>
+                                <td>{{ test.explanation|default:"Not available" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty">No readable test results were extracted.</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h2>Gemini AI Explanation</h2>
+            <p class="summary">{{ report.ai_analysis }}</p>
+        </section>
+
+        <section class="pdf-section">
+            <div class="pdf-info">
+                <h2>📄 Download Your Medical Summary</h2>
+                <p>
+                    Get your laboratory results and AI explanations
+                    together in a professionally formatted PDF document.
+                </p>
+            </div>
+
+            <a
+                href="{% url 'download_pdf_summary' record.id %}"
+                class="pdf-btn"
+            >
+                <span class="pdf-icon">⬇</span>
+                Download PDF Summary
+            </a>
+        </section>
+
+        <section class="notice">
+            <strong>Important:</strong>
+            This AI-generated information is for educational purposes only.
+            It is not a medical diagnosis or treatment recommendation.
+            Please discuss your laboratory results with a qualified doctor.
+        </section>
+
+    {% elif report and report.status == "Failed" %}
+
+        <section class="card">
+            <h2>Analysis Unavailable</h2>
+            <p class="summary">
+                {{ report.error_message }}
+            </p>
+        </section>
+
+    {% else %}
+
+        <section class="card">
+            <h2>Analysis Pending</h2>
+            <p class="summary">
+                This report has not been analyzed yet.
+                Return to your medical records and select Analyze with Gemini.
+            </p>
+        </section>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'patient_medical_records' %}" class="back-btn">
+        Back to Medical Records
+    </a>
+
+</div>
+
+<footer>
+    MediPlusAI | Your Health, Our Priority
+</footer>
+
+</body>
+</html>

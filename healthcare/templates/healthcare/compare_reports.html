@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Medical Reports | MediPlusAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f3ff;
+            color: #29264a;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6555d9, #3985df);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(65, 55, 130, 0.08);
+        }
+
+        h2 {
+            color: #5143b5;
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8d4f2;
+            border-radius: 9px;
+            background: #faf9ff;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #6555d9, #3985df);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 14px;
+            border-radius: 9px;
+            margin-top: 15px;
+        }
+
+        .report-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .report-box {
+            background: #f5f3ff;
+            padding: 18px;
+            border-radius: 11px;
+            border-left: 4px solid #6555d9;
+        }
+
+        .report-box strong {
+            display: block;
+            color: #5143b5;
+            margin-bottom: 8px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eeeafa;
+        }
+
+        th {
+            background: #f0edff;
+            color: #5143b5;
+        }
+
+        tr:hover td {
+            background: #faf9ff;
+        }
+
+        .increased {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .decreased {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .unchanged {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .not-comparable {
+            color: #777;
+            font-weight: bold;
+        }
+
+        .notice {
+            background: #fff8e8;
+            border-left: 4px solid #e6a23c;
+            padding: 17px;
+            border-radius: 8px;
+            line-height: 1.6;
+            color: #654d20;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .links {
+            margin-top: 20px;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            color: #594bc4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-grid, .report-info {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>📊 Historical Medical Report Comparison</h1>
+        <p>
+            Compare your previous and latest laboratory reports
+            to understand how your recorded test values have changed over time.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>🔍 Select Reports to Compare</h2>
+
+        {% if reports %}
+        <form method="GET">
+            <div class="form-grid">
+
+                <div>
+                    <label for="older_id">Previous Report</label>
+                    <select name="older_id" id="older_id" required>
+                        <option value="">Select previous report</option>
+
+                        {% for report in reports %}
+                        <option value="{{ report.medical_record.id }}"
+                            {% if older_report and older_report.medical_record.id == report.medical_record.id %}selected{% endif %}>
+                            {{ report.medical_record.title }} -
+                            {{ report.medical_record.uploaded_at|date:"d M Y" }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="newer_id">Latest Report</label>
+                    <select name="newer_id" id="newer_id" required>
+                        <option value="">Select latest report</option>
+
+                        {% for report in reports %}
+                        <option value="{{ report.medical_record.id }}"
+                            {% if newer_report and newer_report.medical_record.id == report.medical_record.id %}selected{% endif %}>
+                            {{ report.medical_record.title }} -
+                            {{ report.medical_record.uploaded_at|date:"d M Y" }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">Compare Reports →</button>
+        </form>
+        {% else %}
+        <div class="empty">
+            <h3>No Analyzed Lab Reports Available</h3>
+            <p>
+                Upload and analyze at least two laboratory reports
+                before using the comparison feature.
+            </p>
+        </div>
+        {% endif %}
+
+        {% if error_message %}
+        <div class="error">{{ error_message }}</div>
+        {% endif %}
+    </div>
+
+    {% if older_report and newer_report %}
+
+    <div class="card">
+        <h2>📁 Selected Reports</h2>
+
+        <div class="report-info">
+            <div class="report-box">
+                <strong>Previous Report</strong>
+                {{ older_report.medical_record.title }}<br>
+                {{ older_report.medical_record.uploaded_at|date:"d M Y, h:i A" }}
+            </div>
+
+            <div class="report-box">
+                <strong>Latest Report</strong>
+                {{ newer_report.medical_record.title }}<br>
+                {{ newer_report.medical_record.uploaded_at|date:"d M Y, h:i A" }}
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📈 Test Value Comparison</h2>
+
+        {% if comparison_rows %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test Name</th>
+                        <th>Previous Value</th>
+                        <th>Latest Value</th>
+                        <th>Difference</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in comparison_rows %}
+                    <tr>
+                        <td>{{ row.test_name }}</td>
+                        <td>{{ row.old_value }} {{ row.unit }}</td>
+                        <td>{{ row.new_value }} {{ row.unit }}</td>
+                        <td>
+                            {% if row.comparable %}
+                                {{ row.difference }} {{ row.unit }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="{% if row.direction == 'Increased' %}increased{% elif row.direction == 'Decreased' %}decreased{% elif row.direction == 'Unchanged' %}unchanged{% else %}not-comparable{% endif %}">
+                                {{ row.direction }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty">
+            No matching test names were found in the selected reports.
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="notice">
+        <strong>⚠️ Important Health Notice</strong><br>
+        This comparison is intended for informational purposes only.
+        An increase or decrease in a test value does not automatically
+        indicate improvement or deterioration. Results must be interpreted
+        using the appropriate reference ranges and your medical history.
+        Please consult a qualified healthcare professional for medical advice.
+    </div>
+
+    {% endif %}
+
+    <div class="links">
+        <a href="{% url 'patient_medical_records' %}">← Back to Medical Records</a>
+        <a href="{% url 'dashboard' %}">Go to Dashboard</a>
+    </div>
+
+</div>
+</body>
+</html>

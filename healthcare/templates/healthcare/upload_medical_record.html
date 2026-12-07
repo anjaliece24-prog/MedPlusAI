@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Medical Record | MediPlusAI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, #eadfff, transparent 35%),
+        radial-gradient(circle at 90% 90%, #dceaff, transparent 35%),
+        #f8f7ff;
+    color: #443766;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px #51428b12;
+}
+
+.logo {
+    color: #7043bd;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span { color: #4b9ce5; }
+
+header a {
+    text-decoration: none;
+    color: #7043bd;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.hero-icon {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero h1 {
+    color: #6543a0;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #8b819f;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.upload-card {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px #51428b15;
+    border: 1px solid #eee8ff;
+}
+
+.field {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #62449b;
+    margin-bottom: 9px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2dcf3;
+    border-radius: 13px;
+    background: #fbfaff;
+    color: #443766;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #9773dc;
+    box-shadow: 0 0 0 3px #9773dc20;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.file-box {
+    border: 2px dashed #b8a2e8;
+    background: #f8f5ff;
+    border-radius: 17px;
+    padding: 25px;
+    text-align: center;
+}
+
+.file-box p {
+    font-size: 12px;
+    color: #9386aa;
+    margin-top: 9px;
+}
+
+.file-box input {
+    margin-top: 15px;
+    background: white;
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 13px;
+    background: #ffe9ee;
+    color: #b63e5c;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button, .back-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+    background: linear-gradient(110deg,#7043bd,#598ed7);
+    color: white;
+}
+
+.back-btn {
+    background: #eee8ff;
+    color: #7043bd;
+}
+
+button:hover, .back-btn:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+}
+
+.note {
+    background: #edf5ff;
+    padding: 16px;
+    border-radius: 13px;
+    color: #607a9d;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 22px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9386aa;
+    font-size: 12px;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@media(max-width:550px) {
+    .upload-card { padding: 22px; }
+    .hero h1 { font-size: 24px; }
+    .buttons { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MediPlus<span>AI</span> 💙</div>
+    <a href="{% url 'dashboard' %}">← Patient Dashboard</a>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-icon">📁</div>
+        <h1>Upload Medical Records</h1>
+        <p>Keep your prescriptions and laboratory reports organized<br>
+        in your personal healthcare space.</p>
+    </section>
+
+    <section class="upload-card">
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="field">
+                <label>📌 Document Title</label>
+                <input type="text" name="title"
+                       placeholder="Example: Blood Test Report"
+                       maxlength="150" required>
+            </div>
+
+            <div class="field">
+                <label>📂 Record Category</label>
+                <select name="record_type" required>
+                    <option value="">Select document type</option>
+                    <option value="Prescription">Prescription</option>
+                    <option value="Lab Report">Lab Report</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>📎 Select Your Document</label>
+                <div class="file-box">
+                    <div style="font-size:38px;">📄</div>
+                    <strong>Choose a medical document</strong>
+                    <p>Supported formats: PDF, JPG, JPEG, PNG</p>
+                    <p>Maximum file size: 5 MB</p>
+                    <input type="file" name="document"
+                           accept=".pdf,.jpg,.jpeg,.png"
+                           required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>📝 Description (Optional)</label>
+                <textarea name="description"
+                          placeholder="Add details about this document..."></textarea>
+            </div>
+
+            <div class="buttons">
+                <a href="{% url 'dashboard' %}" class="back-btn">
+                    ← Go Back
+                </a>
+                <button type="submit">
+                    Upload Record ↑
+                </button>
+            </div>
+
+        </form>
+
+        <div class="note">
+            🔒 <strong>Your records matter.</strong><br>
+            Documents are associated with your patient account.
+            Only you and authorized doctors with an appointment relationship
+            can access them through the application.
+        </div>
+
+    </section>
+</div>
+
+<footer>
+    © 2026 MediPlusAI | Your Health, Our Priority 💜
+</footer>
+
+</body>
+</html>
