@@ -31,20 +31,17 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Default allowed hosts
 ALLOWED_HOSTS.extend([
     "localhost",
     "127.0.0.1",
     "med-plus-ai.vercel.app",
 ])
 
-# Allow Render hostname automatically
 RENDER_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 
 if RENDER_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_HOSTNAME)
 
-# Remove duplicate hosts
 ALLOWED_HOSTS = list(set(ALLOWED_HOSTS))
 
 CSRF_TRUSTED_ORIGINS = [
@@ -183,7 +180,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "healthcare.storage_backends.SupabaseStorage",
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
