@@ -11,7 +11,10 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables
+# --------------------------------------------------
+# ENVIRONMENT VARIABLES
+# --------------------------------------------------
+
 load_dotenv(BASE_DIR / ".env")
 
 # --------------------------------------------------
@@ -35,6 +38,7 @@ ALLOWED_HOSTS.extend([
     "localhost",
     "127.0.0.1",
     "med-plus-ai.vercel.app",
+    ".vercel.app",
 ])
 
 RENDER_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
@@ -52,6 +56,7 @@ CSRF_TRUSTED_ORIGINS = [
 
 CSRF_TRUSTED_ORIGINS.extend([
     "https://med-plus-ai.vercel.app",
+    "https://*.vercel.app",
 ])
 
 if RENDER_HOSTNAME:
