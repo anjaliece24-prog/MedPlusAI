@@ -1,4 +1,4 @@
-
+﻿
 import json
 import mimetypes
 import re
@@ -40,7 +40,7 @@ from .ai_views import client
 
 
 ALLOWED_EXTENSIONS = {'.pdf', '.jpg', '.jpeg', '.png'}
-MAX_FILE_SIZE = 5 * 1024 * 1024
+MAX_FILE_SIZE = 10 * 1024 * 1024
 
 ALLOWED_MIME_TYPES = {
     'application/pdf',
@@ -85,7 +85,7 @@ def upload_medical_record(request):
             )
 
         elif uploaded_file.size > MAX_FILE_SIZE:
-            messages.error(request, 'File size must not exceed 5 MB.')
+            messages.error(request, 'File size must not exceed 10 MB.')
 
         else:
             MedicalRecord.objects.create(
@@ -202,7 +202,7 @@ def download_medical_record(request, record_id):
 
 
 # --------------------------------------------------
-# PATIENT: ANALYZE LAB REPORT USING GEMINI
+# PATIENT: ANALYZE REPORT OR PRESCRIPTION USING GEMINI
 # --------------------------------------------------
 
 @login_required
@@ -220,7 +220,7 @@ def analyze_medical_report(request, record_id):
         MedicalRecord,
         id=record_id,
         patient=patient,
-        record_type='Lab Report'
+        record_type__in=['Report', 'Lab Report', 'Prescription']
     )
 
     if not record.document:
@@ -237,6 +237,8 @@ def analyze_medical_report(request, record_id):
         messages.error(request, 'Unsupported document format.')
         return redirect('patient_medical_records')
 
+    report = None
+
     try:
         record.document.open('rb')
         file_bytes = record.document.read()
@@ -246,7 +248,7 @@ def analyze_medical_report(request, record_id):
             raise ValueError('The uploaded document is empty.')
 
         if len(file_bytes) > MAX_FILE_SIZE:
-            raise ValueError('The document exceeds the 5 MB limit.')
+            raise ValueError('The document exceeds the 10 MB limit.')
 
         mime_type, _ = mimetypes.guess_type(record.document.name)
 
@@ -261,7 +263,54 @@ def analyze_medical_report(request, record_id):
         report.error_message = ''
         report.save()
 
-        prompt = """
+        # Different extraction instructions for each document type.
+        if record.record_type == 'Prescription':
+
+            prompt = """
+You are MediPlusAI, a prescription information extraction assistant.
+
+Carefully read the attached prescription.
+
+Extract only medicine information that is clearly visible in the
+uploaded document.
+
+Return ONLY valid JSON in this exact structure:
+
+{
+  "tests": [
+    {
+      "medicine_name": "Medicine name",
+      "strength": "Medicine strength or Not specified",
+      "dosage": "Dosage as written or Not specified",
+      "frequency": "Frequency as written or Not specified",
+      "duration": "Duration as written or Not specified",
+      "instructions": "Instructions as written or Not specified",
+      "explanation": "A simple description of the extracted medicine information"
+    }
+  ],
+  "summary": "A short summary of the prescription information extracted."
+}
+
+Important rules:
+
+1. Extract only information visible in the prescription.
+2. Do not invent medicine names, strengths, dosages or instructions.
+3. Preserve the medicine names and instructions as printed.
+4. If a field is missing or unclear, write Not specified.
+5. Do not guess unreadable handwriting.
+6. Do not recommend additional medicines.
+7. Do not change or suggest changes to dosage or frequency.
+8. Do not provide a diagnosis or treatment recommendation.
+9. Do not decide whether a prescription is medically appropriate.
+10. If the document is not a prescription or cannot be read,
+    return an empty tests list and explain the issue in summary.
+11. Explain that extracted information must be confirmed with
+    the prescribing doctor or pharmacist.
+"""
+
+        else:
+
+            prompt = """
 You are MediPlusAI, a medical report information assistant.
 
 Carefully read the attached laboratory report.
@@ -329,18 +378,23 @@ Important rules:
         if not isinstance(tests, list) or not isinstance(summary, str):
             raise ValueError('Gemini returned an unexpected response format.')
 
+        # Validate extracted entries.
+        if not all(isinstance(test, dict) for test in tests):
+            raise ValueError('Gemini returned invalid extracted data.')
+
         report.extracted_data = tests
         report.ai_analysis = summary
         report.status = 'Completed'
         report.error_message = ''
         report.extracted_at = timezone.now()
-
         report.save()
 
-        messages.success(
-            request,
-            'Your laboratory report was analyzed successfully!'
-        )
+        if record.record_type == 'Prescription':
+            success_message = 'Your prescription was analyzed successfully!'
+        else:
+            success_message = 'Your medical report was analyzed successfully!'
+
+        messages.success(request, success_message)
 
         return redirect(
             'report_analysis',
@@ -349,29 +403,30 @@ Important rules:
 
     except Exception as error:
 
-        print('REPORT ANALYSIS ERROR:', repr(error))
+        print('MEDICAL DOCUMENT ANALYSIS ERROR:', repr(error))
 
-        report, created = ExtractedReport.objects.get_or_create(
-            medical_record=record
-        )
+        if report is None:
+            report, created = ExtractedReport.objects.get_or_create(
+                medical_record=record
+            )
 
         report.status = 'Failed'
         report.error_message = (
-            'The report could not be analyzed. '
+            'The document could not be analyzed. '
             'Please check the document and try again.'
         )
         report.save()
 
         messages.error(
             request,
-            'Report analysis failed. Please try again.'
+            'Document analysis failed. Please try again.'
         )
 
         return redirect('patient_medical_records')
 
 
 # --------------------------------------------------
-# PATIENT: VIEW GEMINI REPORT ANALYSIS
+# PATIENT: VIEW GEMINI REPORT OR PRESCRIPTION ANALYSIS
 # --------------------------------------------------
 
 @login_required
@@ -388,7 +443,7 @@ def report_analysis(request, record_id):
         MedicalRecord,
         id=record_id,
         patient=patient,
-        record_type='Lab Report'
+        record_type__in=['Report', 'Lab Report', 'Prescription']
     )
 
     report = ExtractedReport.objects.filter(
@@ -479,14 +534,14 @@ def get_unit_info(unit):
 
     normalized = normalize_unit(unit)
 
-    if re.fullmatch(r'10\^?3/ul', normalized):
-        return 'cells/µL', Decimal('1000')
+    if re.fullmatch(r'10\^?3/u[l]', normalized):
+        return 'cells/uL', Decimal('1000')
 
     if normalized in ('cells/ul', 'cell/ul'):
-        return 'cells/µL', Decimal('1')
+        return 'cells/uL', Decimal('1')
 
     if normalized in ('million/ul', 'millions/ul'):
-        return 'cells/µL', Decimal('1000000')
+        return 'cells/uL', Decimal('1000000')
 
     return normalized, Decimal('1')
 
@@ -641,8 +696,8 @@ def compare_medical_reports(request):
                     display_new_value = format_value(new_converted)
 
                     display_unit = (
-                        'cells/µL'
-                        if old_canonical == 'cells/µL'
+                        'cells/μL'
+                        if old_canonical == 'cells/uL'
                         else old_unit_raw
                     )
 

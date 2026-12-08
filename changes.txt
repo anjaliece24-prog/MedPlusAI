@@ -1,0 +1,125 @@
+﻿diff --git a/.gitignore b/.gitignore
+index 48e4cdb..ab2a78c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -7,3 +7,6 @@ __pycache__/
+ *.log
+ staticfiles/
+ .pytest_cache/
++
++migration_backup.json
++users_backup.json
+diff --git a/healthcare/record_views.py b/healthcare/record_views.py
+index e6b3b82..edb31d1 100644
+--- a/healthcare/record_views.py
++++ b/healthcare/record_views.py
+@@ -1,4 +1,4 @@
+-
++∩╗┐
+ import json
+ import mimetypes
+ import re
+@@ -40,7 +40,7 @@ from .ai_views import client
+ 
+ 
+ ALLOWED_EXTENSIONS = {'.pdf', '.jpg', '.jpeg', '.png'}
+-MAX_FILE_SIZE = 5 * 1024 * 1024
++MAX_FILE_SIZE = 10 * 1024 * 1024
+ 
+ ALLOWED_MIME_TYPES = {
+     'application/pdf',
+@@ -85,7 +85,7 @@ def upload_medical_record(request):
+             )
+ 
+         elif uploaded_file.size > MAX_FILE_SIZE:
+-            messages.error(request, 'File size must not exceed 5 MB.')
++            messages.error(request, 'File size must not exceed 10 MB.')
+ 
+         else:
+             MedicalRecord.objects.create(
+@@ -246,7 +246,7 @@ def analyze_medical_report(request, record_id):
+             raise ValueError('The uploaded document is empty.')
+ 
+         if len(file_bytes) > MAX_FILE_SIZE:
+-            raise ValueError('The document exceeds the 5 MB limit.')
++            raise ValueError('The document exceeds the 10 MB limit.')
+ 
+         mime_type, _ = mimetypes.guess_type(record.document.name)
+ 
+@@ -436,13 +436,13 @@ def normalize_unit(unit):
+     unit = str(unit or '').strip().casefold()
+ 
+     replacements = {
+-        '╬╝': 'u',
+-        '┬╡': 'u',
+-        '┬│': '3',
+-        '┬▓': '2',
+-        'Γüä': '/',
+-        '├ù': 'x',
+-        'ΓêÆ': '-',
++        '├Ä┬╝': 'u',
++        '├é┬╡': 'u',
++        '├é┬│': '3',
++        '├é┬▓': '2',
++        '├ó┬üΓÇ₧': '/',
++        '├âΓÇö': 'x',
++        '├ó╦åΓÇÖ': '-',
+         ' ': '',
+     }
+ 
+@@ -480,13 +480,13 @@ def get_unit_info(unit):
+     normalized = normalize_unit(unit)
+ 
+     if re.fullmatch(r'10\^?3/ul', normalized):
+-        return 'cells/┬╡L', Decimal('1000')
++        return 'cells/├é┬╡L', Decimal('1000')
+ 
+     if normalized in ('cells/ul', 'cell/ul'):
+-        return 'cells/┬╡L', Decimal('1')
++        return 'cells/├é┬╡L', Decimal('1')
+ 
+     if normalized in ('million/ul', 'millions/ul'):
+-        return 'cells/┬╡L', Decimal('1000000')
++        return 'cells/├é┬╡L', Decimal('1000000')
+ 
+     return normalized, Decimal('1')
+ 
+@@ -641,19 +641,19 @@ def compare_medical_reports(request):
+                     display_new_value = format_value(new_converted)
+ 
+                     display_unit = (
+-                        'cells/┬╡L'
+-                        if old_canonical == 'cells/┬╡L'
++                        'cells/├é┬╡L'
++                        if old_canonical == 'cells/├é┬╡L'
+                         else old_unit_raw
+                     )
+ 
+                 else:
+ 
+                     display_old_value = (
+-                        f"{old_test.get('value', 'ΓÇö')} {old_unit_raw}"
++                        f"{old_test.get('value', '├óΓé¼ΓÇ¥')} {old_unit_raw}"
+                     ).strip()
+ 
+                     display_new_value = (
+-                        f"{new_test.get('value', 'ΓÇö')} {new_unit_raw}"
++                        f"{new_test.get('value', '├óΓé¼ΓÇ¥')} {new_unit_raw}"
+                     ).strip()
+ 
+                     display_unit = ''
+@@ -1226,3 +1226,4 @@ def download_pdf_summary(request, record_id):
+     )
+ 
+     return response
++
+diff --git a/requirements.txt b/requirements.txt
+index e44530d..73d58f3 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -36,3 +36,5 @@ tzdata==2026.6
+ urllib3==2.8.0
+ websockets==17.4
+ whitenoise==6.12.0
++
++supabase==2.34.1
