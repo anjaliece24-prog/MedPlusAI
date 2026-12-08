@@ -1,7 +1,7 @@
 
 """
 Django settings for MediPlusAI.
-Supports local development and Render deployment.
+Supports local development, Render and Vercel deployment.
 """
 
 import os
@@ -11,7 +11,7 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load local environment variables
+# Load environment variables
 load_dotenv(BASE_DIR / ".env")
 
 # --------------------------------------------------
@@ -27,15 +27,25 @@ DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    for host in os.getenv("ALLOWED_HOSTS", "").split(",")
     if host.strip()
 ]
 
-# Automatically allow Render hostname
+# Default allowed hosts
+ALLOWED_HOSTS.extend([
+    "localhost",
+    "127.0.0.1",
+    "med-plus-ai.vercel.app",
+])
+
+# Allow Render hostname automatically
 RENDER_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 
 if RENDER_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_HOSTNAME)
+
+# Remove duplicate hosts
+ALLOWED_HOSTS = list(set(ALLOWED_HOSTS))
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
@@ -43,10 +53,16 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
+CSRF_TRUSTED_ORIGINS.extend([
+    "https://med-plus-ai.vercel.app",
+])
+
 if RENDER_HOSTNAME:
     CSRF_TRUSTED_ORIGINS.append(
         f"https://{RENDER_HOSTNAME}"
     )
+
+CSRF_TRUSTED_ORIGINS = list(set(CSRF_TRUSTED_ORIGINS))
 
 # --------------------------------------------------
 # APPLICATIONS
@@ -201,3 +217,9 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+# --------------------------------------------------
+# DEFAULT PRIMARY KEY
+# --------------------------------------------------
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
